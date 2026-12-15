@@ -1,0 +1,6 @@
+issue,rule_applied,rows_affected
+missing_runs_scored,Impute with valid-row median (208).,1
+duplicate_player_season,Keep first row for each (season, player_id) key.,1
+negative_runs_conceded,Replace negative value with valid-row median (102).,1
+noncanonical_team_id,Trim and uppercase team_id.,1
+unknown_player_id,No unmatched player IDs found.,0
