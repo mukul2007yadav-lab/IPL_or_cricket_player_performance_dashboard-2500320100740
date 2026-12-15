@@ -19,7 +19,7 @@ def add_metrics(frame):
     return out
 
 def save_bar(data, label, value, title, filename, ascending=False):
-    sample = data.sort_values(value, ascending=ascending).tail(10)
+    sample = data.sort_values(value, ascending=ascending).head(10)
     fig, ax = plt.subplots(figsize=(10, 6))
     ax.barh(sample[label].astype(str), sample[value])
     ax.set_title(title)

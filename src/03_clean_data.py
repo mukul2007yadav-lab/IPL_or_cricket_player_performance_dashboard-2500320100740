@@ -20,10 +20,11 @@ def main():
     perf = perf.drop_duplicates(["season", "player_id"], keep="first").copy()
     record("duplicate_player_season", "Keep the first row for each season/player_id key.", before - len(perf))
 
-    perf["team_id"] = perf["team_id"].astype("string").str.strip().str.upper()
     canonical = set(teams["team_id"].astype(str))
-    bad_team = ~perf["team_id"].isin(canonical)
-    record("noncanonical_team_id", "Trim whitespace and uppercase team IDs; unresolved IDs are retained for validation.", bad_team.sum())
+    original_team = perf["team_id"].astype("string").str.strip()
+    noncanonical_count = (~original_team.isin(canonical)).sum()
+    perf["team_id"] = original_team.str.upper()
+    record("noncanonical_team_id", "Trim whitespace and uppercase team IDs; unresolved IDs are retained for validation.", noncanonical_count)
 
     perf["runs_scored"] = pd.to_numeric(perf["runs_scored"], errors="coerce")
     missing_runs = perf["runs_scored"].isna()
