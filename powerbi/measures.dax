@@ -1,0 +1,60 @@
+-- Create these measures in Power BI after loading the three dimension tables and FACT_PLAYER_SEASON.
+Total Runs = SUM(FACT_PLAYER_SEASON[RUNS_SCORED])
+
+Total Wickets = SUM(FACT_PLAYER_SEASON[WICKETS])
+
+Total Matches Played = SUM(FACT_PLAYER_SEASON[MATCHES_PLAYED])
+
+Batting Average =
+DIVIDE(
+    [Total Runs],
+    SUM(FACT_PLAYER_SEASON[INNINGS_BATTED]) - SUM(FACT_PLAYER_SEASON[NOT_OUTS])
+)
+
+Strike Rate =
+100 * DIVIDE(
+    [Total Runs],
+    SUM(FACT_PLAYER_SEASON[BALLS_FACED])
+)
+
+Bowling Average =
+DIVIDE(
+    SUM(FACT_PLAYER_SEASON[RUNS_CONCEDED]),
+    [Total Wickets]
+)
+
+Economy Rate =
+6 * DIVIDE(
+    SUM(FACT_PLAYER_SEASON[RUNS_CONCEDED]),
+    SUM(FACT_PLAYER_SEASON[BALLS_BOWLED])
+)
+
+Bowling Strike Rate =
+DIVIDE(
+    SUM(FACT_PLAYER_SEASON[BALLS_BOWLED]),
+    [Total Wickets]
+)
+
+Highest Score = MAX(FACT_PLAYER_SEASON[HIGHEST_SCORE])
+
+Total Fours = SUM(FACT_PLAYER_SEASON[FOURS])
+
+Total Sixes = SUM(FACT_PLAYER_SEASON[SIXES])
+
+Player Run Rank =
+RANKX(
+    ALL(DIM_PLAYER[PLAYER_NAME]),
+    [Total Runs],
+    ,
+    DESC,
+    DENSE
+)
+
+Player Wicket Rank =
+RANKX(
+    ALL(DIM_PLAYER[PLAYER_NAME]),
+    [Total Wickets],
+    ,
+    DESC,
+    DENSE
+)
