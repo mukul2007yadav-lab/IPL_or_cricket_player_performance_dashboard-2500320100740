@@ -1,0 +1,28 @@
+table,column,data_type,description,example_or_rule
+teams,team_id,string,Unique fictional team identifier,T01
+teams,team_name,string,Fictional team name,Mumbai Mariners
+players,player_id,string,Unique fictional player identifier,P001
+players,player_name,string,Fictional player display name,Aarav Mehta
+players,team_id,string,Team identifier linked to teams.team_id,T01
+players,team_name,string,Denormalised team label for readable raw data,Mumbai Mariners
+players,role,string,Player role category,Batter
+players,batting_hand,string,Batting handedness,Left or Right
+players,bowling_style,string,Illustrative bowling style,Right-arm fast
+player_season_performance,season,integer,Season year,2021 to 2024
+player_season_performance,player_id,string,Player identifier linked to players.player_id,P001
+player_season_performance,team_id,string,Team identifier linked to teams.team_id,T01
+player_season_performance,matches_played,integer,Matches played in season,5 to 14
+player_season_performance,innings_batted,integer,Batting innings in season,Must be >= 1 and <= matches_played
+player_season_performance,not_outs,integer,Not-out innings,Must be >= 0 and < innings_batted
+player_season_performance,runs_scored,integer,Aggregate batting runs,Must be >= 0; one raw row intentionally missing
+player_season_performance,balls_faced,integer,Aggregate balls faced,Must be >= 0
+player_season_performance,fours,integer,Number of fours,Must be >= 0
+player_season_performance,sixes,integer,Number of sixes,Must be >= 0
+player_season_performance,highest_score,integer,Highest individual score in season,0 to 99 in this synthetic generator
+player_season_performance,fifties,integer,Number of scores from 50 to 99,Illustrative aggregate
+player_season_performance,hundreds,integer,Number of scores >= 100,Illustrative aggregate; synthetic generator yields zero or more
+player_season_performance,wickets,integer,Bowling wickets in season,Must be >= 0
+player_season_performance,balls_bowled,integer,Aggregate balls bowled,Must be >= 0; aggregate only
+player_season_performance,runs_conceded,integer,Runs conceded while bowling,Must be >= 0; one raw row intentionally negative
+player_season_performance,catches,integer,Catches recorded in season,Must be >= 0
+player_season_performance,stumpings,integer,Stumpings recorded in season,Must be >= 0; generated only for wicketkeepers
